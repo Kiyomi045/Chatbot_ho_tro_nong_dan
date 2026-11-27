@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { useAuth } from "~/contexts/AuthContext";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
   return (
     <>
       <div className="fixed top-0 left-0 right-0 z-20 h-(--header-height) bg-primary text-white  text-[18px]">
@@ -39,7 +41,7 @@ function Header() {
               className="inline-block px-5 py-2 rounded-[5px] text-[16px] transition-all duration-300 text-black bg-second hover:bg-[#EAB308]  ml-4 font-medium"
             >
               <i class="fa-regular fa-message pr-2.5"></i>
-              Dùng thử miễn phí
+              Chat
             </Link>
           </div>
 
@@ -88,7 +90,7 @@ function Header() {
               </li>
               <li className="py-1 px-2 rounded-[5px] bg-second text-center ">
                 <Link to="/guest-chat" className="block">
-                  Dùng thử miễn phí
+                  Chat
                 </Link>
               </li>
             </ul>

@@ -1,11 +1,12 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useState } from "react";
 import AuthTabs from "~/Components/Auth/AuthTabs";
 import LoginForm from "~/Components/Auth/LoginForm";
 import RegisterForm from "~/Components/Auth/RegisterForm";
 
 function AuthPage() {
-  const [isLogin, setIsLogin] = useState(true);
+  const location = useLocation();
+  const [isLogin, setIsLogin] = useState(location.state?.isLogin ?? true);
 
   return (
     <div className="py-6 mx-3 flex justify-center items-center ">

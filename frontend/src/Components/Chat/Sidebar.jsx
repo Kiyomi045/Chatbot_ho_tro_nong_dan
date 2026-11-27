@@ -1,42 +1,29 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useAuth } from "~/contexts/AuthContext";
 
 function Sidebar({ openSidebar, setOpenSidebar }) {
-  const questions = [
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-    {
-      title: "Lá lúa nhà mình bị vàng đốm nâu, xử lý sao?",
-      time: "10:23",
-    },
-  ];
+  const navigate = useNavigate();
+  const { logout, user } = useAuth();
+  const questions = [];
   const [isAction, setIsAction] = useState();
   const [activeChat, setActiveChat] = useState(0);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  function getInitials(fullName) {
+    if (!fullName) return "ND";
+
+    return fullName
+      .trim()
+      .split(/\s+/)
+      .slice(-2)
+      .map((word) => word[0].toUpperCase())
+      .join("");
+  }
 
   return (
     <div className="p-3 w-72 fixed left-0 top-0 bottom-0 z-10 transition-transform duration-300  flex flex-col h-screen bg-light border-r border-r-gray-200 dark:border-gray-700 dark:text-white dark:bg-dark">
@@ -83,7 +70,7 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
             <div className="moc-scroll flex-1 flex flex-col gap-3 -mr-3 pr-3 ">
               {questions.map((item, index) => {
                 return (
-                  <div className="relative">
+                  <div key={index} className="relative">
                     <div
                       onClick={() => {
                         setActiveChat(index);
@@ -102,7 +89,7 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
                         } `}
                       >
                         <i
-                          class={`fa-regular fa-message ${
+                          className={`fa-regular fa-message ${
                             activeChat === index
                               ? "text-primary dark:text-green-400"
                               : "text-gray-700 dark:text-gray-300"
@@ -128,7 +115,7 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
                 right-3 top-10 p-3 rounded-xl bg-white border border-gray-200  text-amber-400 hover:bg-amber-100 dark:bg-black dark:border-gray-700  hover:dark:bg-[#f9e9bf] dark:text-amber-500"
                       >
                         <span>
-                          <i class="fa-solid fa-trash mr-1 "></i>
+                          <i className="fa-solid fa-trash mr-1 "></i>
                         </span>
                         Xóa
                       </button>
@@ -146,11 +133,11 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
       </div>
       <div className=" flex justify-between items-center gap-2 pt-2 border-t border-gray-200 dark:border-gray-700">
         <span className="px-3 py-2.5 font-semibold rounded-full bg-amber-100 text-amber-400 dark:text-amber-100 dark:bg-amber-400/40">
-          TT
+          {getInitials(user?.full_name)}
         </span>
-        <div className="flex-1 font-medium">Đinh Thanh Tâm</div>
-        <button>
-          <i class="fa-solid fa-right-from-bracket"></i>
+        <div className="flex-1 font-medium"> {user?.full_name}</div>
+        <button onClick={handleLogout}>
+          <i className="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
     </div>

@@ -96,7 +96,7 @@ function ChatPage() {
         />
         <div className="mx-3 min-h-0 flex-1 ">
           <div className="moc-scroll h-full">
-            <div className="max-w-4xl mx-auto ">
+            <div className="max-w-7xl mx-auto ">
               {messages.length ? (
                 <MessageList messages={messages} />
               ) : (

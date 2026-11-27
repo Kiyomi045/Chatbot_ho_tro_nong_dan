@@ -6,6 +6,6 @@ import GuestChat from "~/Pages/GuestChat";
 export const pageRoute = [
   { path: "/", component: Home },
   { path: "/auth", component: AuthPage },
-  { path: "/chat", component: ChatPage },
+  { path: "/chat", component: ChatPage, protected: true },
   { path: "/guest-chat", component: GuestChat },
 ];

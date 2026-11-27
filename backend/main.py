@@ -1,5 +1,8 @@
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import HTTPBearer
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -13,6 +16,17 @@ from search_qa import embed_query, retrieve_context, generate_answer
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials= True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
 # Khai báo Bearer Token tùy chọn
 option_bearer = HTTPBearer(auto_error=False)
 
@@ -22,10 +36,72 @@ def home():
         "message":"Backend chatbot nông nghiệp"
     }
 
+@app.exception_handler(RequestValidationError)
+async def register_validation_error(request, exc):
+    # Chỉ xử lý lỗi validation của API đăng ký
+    if request.url.path == "/auth/register":
+        errors = []
+
+        for error in exc.errors():
+            field = error["loc"][-1]
+            error_type = error["type"]
+
+            if field == "email":
+                message = "Email không đúng định dạng"
+
+            elif field == "password":
+                if error_type == "string_too_short":
+                    message = "Mật khẩu phải có ít nhất 8 ký tự"
+                elif error_type == "string_too_long":
+                    message = "Mật khẩu không được vượt quá 128 ký tự"
+                else:
+                    message = "Mật khẩu không hợp lệ"
+            else:
+                message = "Dữ liệu đăng ký không hợp lệ"
+
+            errors.append(message)
+
+        return JSONResponse(
+            status_code=422,
+            content={"detail": errors}
+        )
+
+    # Các API khác vẫn sử dụng thông báo validation mặc định
+    return JSONResponse(
+        status_code=422,
+        content={"detail": exc.errors()}
+    )
+
 #API đăng ký tài khoản
 @app.post("/auth/register", status_code=status.HTTP_201_CREATED)
 def register(data: UserRegister, db: Session = Depends(get_db)):
     email = str(data.email)
+
+    if not data.full_name:
+        raise HTTPException(
+            status_code=400,
+            detail="Họ tên không được để trống"
+        )
+
+    if not email:
+        raise HTTPException(
+            status_code=400,
+            detail="Email không được để trống"
+        )
+
+    # Kiểm tra mật khẩu
+    if not data.password:
+        raise HTTPException(
+            status_code=400,
+            detail="Mật khẩu không được để trống"
+        )
+
+    if len(data.password) < 8:
+        raise HTTPException(
+            status_code=400,
+            detail="Mật khẩu phải có ít nhất 8 ký tự"
+        )
+
 
     existing_user = db.scalar(
         select(User).where(User.email == email)
@@ -85,7 +161,7 @@ def login(data: UseLogin, db: Session = Depends(get_db)):
     access_token = creat_access_token(user.id)
 
     return{
-        "acsess_token": access_token,
+        "access_token": access_token,
         "token_type": "bearer", 
         "message":"Đăng nhập thành công",
         "user":{
@@ -225,6 +301,12 @@ def chat(
     #Gọi RAG tạo câu trả lời
     query_embedding = embed_query(message_content)
 
+    if query_embedding is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Dịch vụ AI hiện không khả dụng, vui lòng thử lại sau"
+        )
+
     context = retrieve_context(query_embedding)
 
     if context is None:
@@ -233,6 +315,12 @@ def chat(
         assistant_content = generate_answer(
             message_content, context
         )
+
+        if assistant_content is None:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Mộc hiện chưa thể tạo câu trả lời. Vui lòng thử lại sau."
+            )
     
     #Xử lý trò chuyện khách khách
     if current_user is None:

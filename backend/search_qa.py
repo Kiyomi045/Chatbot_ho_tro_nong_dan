@@ -22,12 +22,18 @@ MAX_DISTANCE = 0.4
 #Chuyển câu hỏi người dùng thành vector embedding
 def embed_query(question):
     embed_response = client.models.embed_content(
-    model="gemini-embedding-001",
-    contents=question,
-    config={
-        "task_type":"RETRIEVAL_QUERY"
-    }
+        model="gemini-embedding-001",
+        contents=question,
+        config={
+            "task_type":"RETRIEVAL_QUERY"
+        }
     )
+    
+    # Kiểm tra kết quả embedding
+    if not embed_response.embeddings:
+        print("Gemini không trả về embedding.")
+        return None
+
     query_embedding = embed_response.embeddings[0].values
 
     return query_embedding
@@ -119,34 +125,34 @@ def generate_answer(question, context):
             print("Lỗi:", fallback_error)
             return None
 
-def main():
+# def main():
 
-    question = input("Nhập câu hỏi: ").strip()
+#     question = input("Nhập câu hỏi: ").strip()
 
-    if not question:
-        print("Vui lòng nhập câu hỏi!")
-        return
+#     if not question:
+#         print("Vui lòng nhập câu hỏi!")
+#         return
 
-    # Bước 1: Tạo embedding
-    query_embedding = embed_query(question)
+#     # Bước 1: Tạo embedding
+#     query_embedding = embed_query(question)
 
-    # Bước 2: Truy xuất Context
-    context = retrieve_context(query_embedding)
+#     # Bước 2: Truy xuất Context
+#     context = retrieve_context(query_embedding)
 
-    if context is None:
-        print("\nMộc chưa tìm thấy thông tin đủ phù hợp để trả lời.")
-        return
+#     if context is None:
+#         print("\nMộc chưa tìm thấy thông tin đủ phù hợp để trả lời.")
+#         return
 
-    # Bước 3: Sinh câu trả lời
-    answer = generate_answer(question, context)
+#     # Bước 3: Sinh câu trả lời
+#     answer = generate_answer(question, context)
 
-    if answer is None:
-        print("Mộc hiện chưa thể tạo câu trả lời. Vui lòng thử lại sau.")
-        return
-    else:
-        print("\nCÂU TRẢ LỜI CỦA MỘC:")
-        print(answer)
+#     if answer is None:
+#         print("Mộc hiện chưa thể tạo câu trả lời. Vui lòng thử lại sau.")
+#         return
+#     else:
+#         print("\nCÂU TRẢ LỜI CỦA MỘC:")
+#         print(answer)
 
-# Chỉ chạy main khi thực thi trực tiếp file này
-if __name__ == "__main__":
-    main()
+# # Chỉ chạy main khi thực thi trực tiếp file này
+# if __name__ == "__main__":
+#     main()
