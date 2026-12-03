@@ -9,8 +9,7 @@ function ChatWelcome() {
       </h1>
       <p className="mb-5 max-w-125 ">
         Trợ lý nông nghiệp của bạn. Mình giúp chăm sóc cây trồng, phòng trừ sâu
-        bệnh, chọn phân bón và tìm đầu ra cho nông sản. Chọn một gợi ý bên dưới
-        để bắt đầu nhé.
+        bệnh, chọn phân bón và tìm đầu ra cho nông sản.
       </p>
     </div>
   );

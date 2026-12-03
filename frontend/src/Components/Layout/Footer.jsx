@@ -25,7 +25,7 @@ function Footer() {
           <div className="flex flex-col gap-y-3">
             <h2 className="font-semibold text-xl">Tài khoản</h2>
             <Link to="/auth">Đăng nhập</Link>
-            <a href="">Dùng thử miễn phí</a>
+            <Link to="/guest-chat">Dùng thử miễn phí</Link>
           </div>
         </div>
         <div className="h-[1px] bg-gray-300 my-5"></div>

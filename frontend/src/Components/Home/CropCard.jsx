@@ -6,29 +6,14 @@ function CropCard() {
       describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
     },
     {
-      image: "/assets/anh_lua.jpg",
-      title: "Lúa nước",
-      describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
+      image: "/assets/ca_phe.jpg",
+      title: "Cà phê",
+      describe: "Chăm sóc, tỉa cành và phòng bệnh",
     },
     {
-      image: "/assets/anh_lua.jpg",
-      title: "Lúa nước",
-      describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
-    },
-    {
-      image: "/assets/anh_lua.jpg",
-      title: "Lúa nước",
-      describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
-    },
-    {
-      image: "/assets/anh_lua.jpg",
-      title: "Lúa nước",
-      describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
-    },
-    {
-      image: "/assets/anh_lua.jpg",
-      title: "Lúa nước",
-      describe: "Từ gieo mạ, đẻ nhánh đến làm đòng và chín",
+      image: "/assets/chan_nuoi.jpg",
+      title: "Chăn nuôi",
+      describe: "Thức ăn, chuồng trại và phòng dịch",
     },
   ];
 

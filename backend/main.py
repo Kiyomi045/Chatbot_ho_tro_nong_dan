@@ -199,7 +199,7 @@ def create_conversation(
         "id":conversation.id,
         "user_id":conversation.user_id,
         "title":conversation.title,
-        "create_at": conversation.created_at
+        "created_at": conversation.created_at
     }
 
 #Lấy danh sách trò chuyện của người dùng
@@ -218,7 +218,7 @@ def get_conversation(
             "id": conversation.id,
             "user_id": conversation.user_id,
             "title": conversation.title,
-            "create_at": conversation.created_at
+            "created_at": conversation.created_at
         })
 
     return result
@@ -393,7 +393,7 @@ def chat(
     }
 
 #Xóa cuộc trò chuyện(thành viên)
-@app.post("/conversations/{conversation_id}")
+@app.delete("/conversations/{conversation_id}")
 def delete_conversation(
     conversation_id: int,
     db: Session = Depends(get_db),

@@ -9,24 +9,24 @@ function FAQCard() {
         "Hiện tại Mộc hoàn toàn miễn phí cho bà con. Bạn chỉ cần tạo tài khoản bằng email để lịch sử hỏi đáp được lưu lại và xem lại khi cần.",
     },
     {
-      question: "Dùng Mộc có mất phí không?",
+      question: "Mình lớn tuổi, không rành điện thoại thì có dùng được không?",
       answer:
-        "Hiện tại Mộc hoàn toàn miễn phí cho bà con. Bạn chỉ cần tạo tài khoản bằng email để lịch sử hỏi đáp được lưu lại và xem lại khi cần.",
+        "Được. Bạn chỉ cần gõ câu hỏi như đang nói chuyện với người quen. Không cần dùng từ chuyên môn, Mộc sẽ hỏi lại những gì còn thiếu.",
     },
     {
-      question: "Dùng Mộc có mất phí không?",
+      question: "Mộc có thay thế được cán bộ khuyến nông không?",
       answer:
-        "Hiện tại Mộc hoàn toàn miễn phí cho bà con. Bạn chỉ cần tạo tài khoản bằng email để lịch sử hỏi đáp được lưu lại và xem lại khi cần.",
+        "Mộc là người bạn đồng hành giúp bạn xử lý nhanh những tình huống thường gặp mỗi ngày. Với những ca bệnh phức tạp, bạn vẫn nên tham khảo thêm cán bộ khuyến nông địa phương.",
     },
     {
-      question: "Dùng Mộc có mất phí không?",
+      question: "Lịch sử trò chuyện có bị mất không?",
       answer:
-        "Hiện tại Mộc hoàn toàn miễn phí cho bà con. Bạn chỉ cần tạo tài khoản bằng email để lịch sử hỏi đáp được lưu lại và xem lại khi cần.",
+        "Không. Lịch sử được lưu theo tài khoản của bạn, nên chỉ cần đăng nhập lại là toàn bộ nội dung cũ vẫn còn nguyên.",
     },
     {
-      question: "Dùng Mộc có mất phí không?",
+      question: "Thông tin ruộng vườn của mình có được bảo mật không?",
       answer:
-        "Hiện tại Mộc hoàn toàn miễn phí cho bà con. Bạn chỉ cần tạo tài khoản bằng email để lịch sử hỏi đáp được lưu lại và xem lại khi cần.",
+        "Có. Mỗi tài khoản chỉ xem được hội thoại của chính mình, nên nội dung bạn chia sẻ không hiển thị cho người dùng khác.",
     },
   ];
   return (

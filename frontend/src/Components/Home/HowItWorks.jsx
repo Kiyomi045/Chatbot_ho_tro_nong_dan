@@ -8,18 +8,18 @@ function HowItWorks() {
         "Bạn mô tả tình hình ruộng vườn bằng lời nói thường ngày, không cần dùng từ ngữ chuyên môn.",
     },
     {
-      key: "01",
-      icon: "fa-regular fa-message",
-      title: "Kể cho Mộc nghe",
+      key: "02",
+      icon: "fa-regular fa-lightbulb",
+      title: "Đưa hướng dẫn cụ thể",
       describe:
-        "Bạn mô tả tình hình ruộng vườn bằng lời nói thường ngày, không cần dùng từ ngữ chuyên môn.",
+        "Mộc sẽ đưa ra cho bạn những chỉ dẫn cụ thể để giúp bạn giải quyết được vấn đề",
     },
     {
-      key: "01",
-      icon: "fa-regular fa-message",
-      title: "Kể cho Mộc nghe",
+      key: "03",
+      icon: "fa-solid fa-database",
+      title: "Lưu lại để xem sau",
       describe:
-        "Bạn mô tả tình hình ruộng vườn bằng lời nói thường ngày, không cần dùng từ ngữ chuyên môn.",
+        "Mọi cuộc trò chuyện được lưu vào tài khoản của bạn, mở lại xem bất cứ lúc nào cần.",
     },
   ];
   return (

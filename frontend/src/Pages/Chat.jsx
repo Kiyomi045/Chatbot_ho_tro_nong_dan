@@ -1,83 +1,50 @@
+import { useState } from "react";
+import api from "~/services/api";
+
 import useDarkMode from "~/hooks/useDarkMode";
 
 import ChatHeader from "~/Components/Chat/ChatHeader";
 import Sidebar from "~/Components/Chat/Sidebar";
-import ChatWelcome from "~/Components/Chat/ChatWelcome";
-import SuggestionCard from "~/Components/Chat/SuggestionCard";
-import { useState } from "react";
-import ChatInput from "~/Components/Chat/ChatInput";
-import MessageList from "~/Components/Chat/MessagList";
+import ChatContainer from "~/Components/Chat/ChatContainer";
+import useChat from "~/hooks/useChat";
 
 function ChatPage() {
-  const messages = [
-    {
-      id: 1,
-      role: "user",
-      content: "Chẩn đoán sâu bệnh",
-      time: "11:11",
-    },
-    {
-      id: 2,
-      role: "bot",
-      content:
-        "Mình đã ghi nhận tình hình của bạn. Để chẩn đoán chính xác hơn, bạn cho mình biết thêm 3 thông tin nhé:\n\n1. Cây trồng đang ở giai đoạn nào (mạ, đẻ nhánh, làm đòng...)?\n2. Triệu chứng xuất hiện bao lâu rồi và lan nhanh hay chậm?\n3. Vùng đất nhà bạn thuộc loại nào, mấy ngày gần đây có mưa không?\n\nCó đủ 3 điểm này mình sẽ gợi ý hướng xử lý ngay.",
-      time: "11:11",
-    },
-    {
-      id: 3,
-      role: "user",
-      content: "Chẩn đoán sâu bệnh",
-      time: "11:11",
-    },
-    {
-      id: 4,
-      role: "bot",
-      content:
-        "Mình đã ghi nhận tình hình của bạn. Để chẩn đoán chính xác hơn, bạn cho mình biết thêm 3 thông tin nhé:\n\n1. Cây trồng đang ở giai đoạn nào (mạ, đẻ nhánh, làm đòng...)?\n2. Triệu chứng xuất hiện bao lâu rồi và lan nhanh hay chậm?\n3. Vùng đất nhà bạn thuộc loại nào, mấy ngày gần đây có mưa không?\n\nCó đủ 3 điểm này mình sẽ gợi ý hướng xử lý ngay.",
-      time: "11:11",
-    },
-    {
-      id: 5,
-      role: "user",
-      content: "Chẩn đoán sâu bệnh",
-      time: "11:11",
-    },
-    {
-      id: 6,
-      role: "bot",
-      content:
-        "Mình đã ghi nhận tình hình của bạn. Để chẩn đoán chính xác hơn, bạn cho mình biết thêm 3 thông tin nhé:\n\n1. Cây trồng đang ở giai đoạn nào (mạ, đẻ nhánh, làm đòng...)?\n2. Triệu chứng xuất hiện bao lâu rồi và lan nhanh hay chậm?\n3. Vùng đất nhà bạn thuộc loại nào, mấy ngày gần đây có mưa không?\n\nCó đủ 3 điểm này mình sẽ gợi ý hướng xử lý ngay.",
-      time: "11:11",
-    },
-    {
-      id: 7,
-      role: "user",
-      content: "Chẩn đoán sâu bệnh",
-      time: "11:11",
-    },
-    {
-      id: 8,
-      role: "bot",
-      content:
-        "Mình đã ghi nhận tình hình của bạn. Để chẩn đoán chính xác hơn, bạn cho mình biết thêm 3 thông tin nhé:\n\n1. Cây trồng đang ở giai đoạn nào (mạ, đẻ nhánh, làm đòng...)?\n2. Triệu chứng xuất hiện bao lâu rồi và lan nhanh hay chậm?\n3. Vùng đất nhà bạn thuộc loại nào, mấy ngày gần đây có mưa không?\n\nCó đủ 3 điểm này mình sẽ gợi ý hướng xử lý ngay.",
-      time: "11:11",
-    },
-    {
-      id: 9,
-      role: "user",
-      content: "Chẩn đoán sâu bệnh",
-      time: "11:11",
-    },
-    {
-      id: 10,
-      role: "bot",
-      content:
-        "Mình đã ghi nhận tình hình của bạn. Để chẩn đoán chính xác hơn, bạn cho mình biết thêm 3 thông tin nhé:\n\n1. Cây trồng đang ở giai đoạn nào (mạ, đẻ nhánh, làm đòng...)?\n2. Triệu chứng xuất hiện bao lâu rồi và lan nhanh hay chậm?\n3. Vùng đất nhà bạn thuộc loại nào, mấy ngày gần đây có mưa không?\n\nCó đủ 3 điểm này mình sẽ gợi ý hướng xử lý ngay.",
-      time: "11:11",
-    },
-  ];
+  const [conversationId, setConversationId] = useState(null);
   const { darkMode, toggleDarkMode } = useDarkMode();
   const [openSidebar, setOpenSidebar] = useState(false);
+
+  const { messages, setMessages, loading, handleSend } = useChat({
+    conversationId,
+    setConversationId,
+  });
+
+  const handleSelectConversation = async (id) => {
+    setConversationId(id);
+    try {
+      const response = await api.get(`/conversations/${id}/messages`);
+
+      const formatMessage = response.data.map((message) => ({
+        id: message.id,
+        role: message.role,
+        content: message.content,
+        time: new Date(message.created_at).toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      }));
+
+      setMessages(formatMessage);
+    } catch (err) {
+      console.log(err.response?.data?.detail);
+    }
+  };
+
+  const handleNewConversation = () => {
+    if (messages.length === 0) return;
+    setConversationId(null);
+    setMessages([]);
+  };
+
   return (
     <div className="lg:grid lg:grid-cols-[287px_1fr] h-auto  dark:bg-black dark:text-white">
       <div className={`${openSidebar ? "block" : "hidden"} lg:block`}>
@@ -85,7 +52,13 @@ function ChatPage() {
           class="fixed inset-0 z-1 bg-gray-800/20 lg:hidden"
           aria-hidden="true"
         ></div>
-        <Sidebar openSidebar={openSidebar} setOpenSidebar={setOpenSidebar} />
+        <Sidebar
+          openSidebar={openSidebar}
+          setOpenSidebar={setOpenSidebar}
+          conversationId={conversationId}
+          onSelectConversation={handleSelectConversation}
+          onNewConversation={handleNewConversation}
+        />
       </div>
       <div className="h-screen flex flex-col ">
         <ChatHeader
@@ -94,21 +67,11 @@ function ChatPage() {
           darkMode={darkMode}
           toggleDarkMode={toggleDarkMode}
         />
-        <div className="mx-3 min-h-0 flex-1 ">
-          <div className="moc-scroll h-full">
-            <div className="max-w-7xl mx-auto ">
-              {messages.length ? (
-                <MessageList messages={messages} />
-              ) : (
-                <div className="flex flex-col items-center">
-                  <ChatWelcome />
-                  <SuggestionCard />
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-        <ChatInput />
+        <ChatContainer
+          onSend={handleSend}
+          messages={messages}
+          loading={loading}
+        />
       </div>
     </div>
   );

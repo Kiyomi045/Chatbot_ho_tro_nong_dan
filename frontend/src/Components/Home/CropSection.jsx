@@ -9,10 +9,6 @@ function CropSection() {
           Từ ruộng lúa đến vườn cà phê, Mộc đều có kinh nghiệm
         </h1>
       </div>
-      <p className="max-w-110 mb-3">
-        Mộc đã tổng hợp hơn 45 loại cây trồng và vật nuôi phổ biến tại Việt Nam,
-        kèm kinh nghiệm xử lý theo từng vùng miền.
-      </p>
     </div>
   );
 }

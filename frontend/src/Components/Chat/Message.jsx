@@ -1,3 +1,6 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 function Message({ message }) {
   const isUser = message.role === "user";
   return (
@@ -16,8 +19,43 @@ function Message({ message }) {
             <i className="fa-solid fa-seedling "></i>
           </span>
           <div>
-            <div className="p-3 bg-light inline-block rounded-xl dark:bg-dark dark:text-white">
-              {message.content}
+            <div className="p-3 bg-light rounded-xl dark:bg-dark dark:text-white max-w-full">
+              <div className="text-[15px] leading-7 break-words">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    p: ({ children }) => (
+                      <p className="mb-3 last:mb-0">{children}</p>
+                    ),
+
+                    strong: ({ children }) => (
+                      <strong className="font-bold">{children}</strong>
+                    ),
+
+                    ol: ({ children }) => (
+                      <ol className="list-decimal pl-6 space-y-2">
+                        {children}
+                      </ol>
+                    ),
+
+                    ul: ({ children }) => (
+                      <ul className="list-disc pl-6 mb-3 space-y-2">
+                        {children}
+                      </ul>
+                    ),
+
+                    li: ({ children }) => <li className="pl-1">{children}</li>,
+
+                    h3: ({ children }) => (
+                      <h3 className="font-bold text-base mt-4 mb-2">
+                        {children}
+                      </h3>
+                    ),
+                  }}
+                >
+                  {message.content}
+                </ReactMarkdown>
+              </div>
             </div>
             <span className="pt-1">{message.time}</span>
           </div>

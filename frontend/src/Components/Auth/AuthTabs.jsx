@@ -24,7 +24,7 @@ function AuthTabs({ isLogin, setIsLogin }) {
           !isLogin ? "text-green-800" : "text-gray-600 hover:text-black"
         }`}
       >
-        Đăng kí
+        Đăng ký
       </button>
     </div>
   );

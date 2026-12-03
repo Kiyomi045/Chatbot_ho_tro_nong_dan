@@ -13,7 +13,9 @@ function ChatInput({ onSend, loading = false }) {
   const handleKeyDown = (e) => {
     if (e.key == "Enter" && !e.shiftKey) {
       e.preventDefault();
-      handleSend();
+      setTimeout(() => {
+        handleSend();
+      }, 1000);
     }
   };
 
@@ -40,7 +42,7 @@ function ChatInput({ onSend, loading = false }) {
           <i className="fa-solid fa-paper-plane"></i>
         </button>
       </div>
-      <p className="text-gray-800/50 mt-2">
+      <p className="text-gray-800/50 mt-2 dark:text-white">
         Mộc có thể đưa ra thông tin chưa chính xác. Hãy kiểm tra lại những nội
         dung quan trọng.
       </p>

@@ -1,18 +1,53 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "~/contexts/AuthContext";
+import api from "~/services/api";
 
-function Sidebar({ openSidebar, setOpenSidebar }) {
+function Sidebar({
+  openSidebar,
+  setOpenSidebar,
+  onSelectConversation,
+  conversationId,
+  onNewConversation,
+}) {
   const navigate = useNavigate();
   const { logout, user } = useAuth();
-  const questions = [];
-  const [isAction, setIsAction] = useState();
-  const [activeChat, setActiveChat] = useState(0);
+  const [questions, setQuestions] = useState([]);
+  const [isAction, setIsAction] = useState(null);
+  const [activeChat, setActiveChat] = useState(null);
+
+  useEffect(() => {
+    const listConversation = async () => {
+      try {
+        const response = await api.get("/conversations");
+        setQuestions(response.data);
+      } catch (err) {
+        console.log("Lỗi:", err.response?.data?.detail || err.message);
+      }
+    };
+    listConversation();
+  }, [conversationId]);
 
   const handleLogout = () => {
     logout();
     navigate("/");
   };
+
+  const deleteConversation = async (id) => {
+    try {
+      const response = await api.delete(`/conversations/${id}`);
+
+      setQuestions((prev) => prev.filter((item) => item.id !== id));
+
+      setIsAction(null);
+    } catch (err) {
+      console.log(err.response?.data?.detail);
+    }
+  };
+
+  useEffect(() => {
+    setActiveChat(conversationId);
+  }, [conversationId]);
 
   function getInitials(fullName) {
     if (!fullName) return "ND";
@@ -45,6 +80,9 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
       </div>
 
       <button
+        onClick={() => {
+          onNewConversation();
+        }}
         className="p-3 w-full bg-primary/80 hover:bg-primary
        rounded-xl text-white font-bold my-5 dark:text-black dark:bg-green-600 dark:hover:bg-green-500"
       >
@@ -69,28 +107,29 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
             </h1>
             <div className="moc-scroll flex-1 flex flex-col gap-3 -mr-3 pr-3 ">
               {questions.map((item, index) => {
+                console.log(item);
                 return (
                   <div key={index} className="relative">
                     <div
                       onClick={() => {
-                        setActiveChat(index);
+                        onSelectConversation(item.id);
                       }}
-                      className={`group  w-full flex justify-between items-center  p-2 rounded-xl ${
-                        activeChat === index
+                      className={`group  w-full flex items-center  p-2 rounded-xl ${
+                        activeChat === item.id
                           ? "bg-white dark:bg-black"
                           : "bg-none"
                       }`}
                     >
                       <span
                         className={`inline-block py-2 px-2.5 mr-3  rounded-xl text-[16px] ${
-                          activeChat === index
+                          activeChat === item.id
                             ? "bg-green-100 dark:bg-green-800"
                             : "bg-gray-300 dark:bg-gray-800/70"
                         } `}
                       >
                         <i
                           className={`fa-regular fa-message ${
-                            activeChat === index
+                            activeChat === item.id
                               ? "text-primary dark:text-green-400"
                               : "text-gray-700 dark:text-gray-300"
                           }`}
@@ -98,7 +137,15 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
                       </span>
                       <div className="min-w-0 flex justify-between items-center gap-2">
                         <span className=" flex-1 truncate">{item.title}</span>
-                        <span className="group-hover:hidden">{item.time}</span>
+                        <span className="group-hover:hidden">
+                          {new Date(item.created_at).toLocaleTimeString(
+                            "vi-VN",
+                            {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            }
+                          )}
+                        </span>
                       </div>
                       <button
                         onClick={() => {
@@ -111,6 +158,9 @@ function Sidebar({ openSidebar, setOpenSidebar }) {
                     </div>
                     {isAction === index && (
                       <button
+                        onClick={() => {
+                          deleteConversation(item.id);
+                        }}
                         className="absolute z-10 
                 right-3 top-10 p-3 rounded-xl bg-white border border-gray-200  text-amber-400 hover:bg-amber-100 dark:bg-black dark:border-gray-700  hover:dark:bg-[#f9e9bf] dark:text-amber-500"
                       >

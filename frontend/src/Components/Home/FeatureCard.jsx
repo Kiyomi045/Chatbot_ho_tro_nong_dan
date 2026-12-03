@@ -7,34 +7,16 @@ function FeatureCard() {
         "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
     },
     {
-      icon: "fa-solid fa-bug",
-      title: "Chẩn đoán sâu bệnh",
+      icon: "fa-solid fa-flask",
+      title: "Tính phân bón chính xác",
       describe:
-        "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
+        "Cho Mộc biết loại cây và diện tích, bạn sẽ nhận được gợi ý lượng đạm, lân, kali phù hợp cho từng giai đoạn.",
     },
     {
-      icon: "fa-solid fa-bug",
-      title: "Chẩn đoán sâu bệnh",
+      icon: "fa-solid fa-glass-water-droplet",
+      title: "Tưới tiêu hợp lý",
       describe:
-        "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
-    },
-    {
-      icon: "fa-solid fa-bug",
-      title: "Chẩn đoán sâu bệnh",
-      describe:
-        "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
-    },
-    {
-      icon: "fa-solid fa-bug",
-      title: "Chẩn đoán sâu bệnh",
-      describe:
-        "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
-    },
-    {
-      icon: "fa-solid fa-bug",
-      title: "Chẩn đoán sâu bệnh",
-      describe:
-        "Mô tả triệu chứng trên lá, thân hay quả bằng lời nói thường ngày. Mộc gợi ý nguyên nhân có thể và hướng xử lý theo từng bước.",
+        "Gợi ý thời điểm và lượng nước tưới dựa trên loại đất, mùa vụ và tình hình mưa gần đây ở khu vực của bạn.",
     },
   ];
   return (
