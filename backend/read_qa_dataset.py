@@ -22,14 +22,13 @@ headers = [cell.value for cell in sheet[1]]
 qa_data=[]
 
     
-for row in sheet.iter_rows(min_row=2,max_row= 15 ,values_only=True):
+for row in sheet.iter_rows(min_row=2,values_only=True):
     item = dict(zip(headers, row))
 
     qa_data.append(item)
 
 for row in sheet.iter_rows(
     min_row=1,
-    max_row=11,
     values_only=True
 ):
     print(row)
@@ -61,7 +60,7 @@ for item in qa_data:
             "source_id": source_id
         }
     })
-    # print("Tổng số nội dung đã chuẩn bị:", len(documents))
+    print("Tổng số nội dung đã chuẩn bị:", len(documents))
 
 
 # Kiểm tra nội dung đầu tiên

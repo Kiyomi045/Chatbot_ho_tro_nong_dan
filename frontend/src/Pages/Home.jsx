@@ -20,15 +20,15 @@ function Home() {
           <FeatureCard />
         </div>
       </div>
-      <div id="cropsection" className="py-20 bg-green-50">
+      {/* <div id="cropsection" className="py-20 bg-green-50">
         <div className="container mx-auto">
           <CropSection />
           <div className="grid grid-cols-1 gap-6 mx-3 md:grid-cols-2 lg:grid-cols-3 ">
             <CropCard />
           </div>
         </div>
-      </div>
-      <div id="howitworks" className="py-20">
+      </div> */}
+      <div id="howitworks" className="py-20 bg-green-50">
         <HowItWorks />
       </div>
       <div id="faqsection" className="py-20">

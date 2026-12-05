@@ -14,13 +14,13 @@ function Header() {
             MỘC
           </div>
           <div className="hidden lg:block">
-            <ul className="h-full flex justify-between items-center gap-2">
+            <ul className="h-full flex justify-between items-center gap-20">
               <li className="p-2 rounded-[5px] transition-all duration-300 hover:text-yellow-300  font-medium  ">
                 <a href="#features">Tính năng</a>
               </li>
-              <li className="p-2 rounded-[5px] transition-all duration-300 hover:text-yellow-300  font-medium ">
+              {/* <li className="p-2 rounded-[5px] transition-all duration-300 hover:text-yellow-300  font-medium ">
                 <a href="#cropsection">Cây trồng hỗ trợ</a>
-              </li>
+              </li> */}
               <li className="p-2 rounded-[5px] transition-all duration-300 hover:text-yellow-300  font-medium ">
                 <a href="#howitworks">Cách hoạt động</a>
               </li>

@@ -36,9 +36,9 @@ function HowItWorks() {
       <div className="grid grid-cols-1 gap-6 mx-3 md:grid-cols-2 lg:grid-cols-3">
         {howIsWork.map((item, i) => {
           return (
-            <div className="p-6 bg-green-50 border-2 border-green-200 rounded-[5px] transition-all duration-300 hover:bg-green-100 hover:border-green-400">
+            <div className="p-6 bg-white border-2 border-green-200 rounded-[5px] transition-all duration-300 ">
               <div className="flex justify-between items-center">
-                <div className="p-2.5 bg-yellow-300/30 text-yellow-800 inline-block rounded-[5px]">
+                <div className="p-2.5 bg-green-50 text-green-800 inline-block rounded-[5px]">
                   <i className={`${item.icon} text-2xl`}></i>
                 </div>
                 <h1 className="text-5xl font-black text-green-800/20">

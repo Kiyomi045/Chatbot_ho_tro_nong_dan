@@ -18,7 +18,7 @@ function Footer() {
           <div className="flex flex-col gap-y-3">
             <h2 className="font-semibold text-xl">Khám phá</h2>
             <a href="#features">Tính năng</a>
-            <a href="#cropsection">Cây trồng hỗ trợ</a>
+            {/* <a href="#cropsection">Cây trồng hỗ trợ</a> */}
             <a href="#howitworks">Cách hoạt động</a>
             <a href="#faqsection">Câu hỏi thường gặp</a>
           </div>
